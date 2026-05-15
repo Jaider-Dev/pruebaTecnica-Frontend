@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-dark">
+                <div class="card-header bg-dark text-white fw-bold">Registro de Docente</div>
+                <div class="card-body">
+                    <form [formGroup]="formDocente" (ngSubmit)="guardar()">
+                        <div class="row">
+                            <div class="col-md-3 mb-2"><label>ID (Manual)</label><input type="number" class="form-control" formControlName="id"></div>
+                            <div class="col-md-5 mb-2"><label>Nombres</label><input type="text" class="form-control" formControlName="nombres"></div>
+                            <div class="col-md-4 mb-2"><label>Apellidos</label><input type="text" class="form-control" formControlName="apellidos"></div>
+                            <div class="col-md-12 mb-3"><label>Grado Escolaridad</label><input type="text" class="form-control" formControlName="gradoEscolaridad"></div>
+                        </div>
+                        <button class="btn btn-dark" [disabled]="formDocente.invalid">Guardar Docente</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-hover shadow-sm bg-white">
+                <thead class="table-dark">
+                    <tr><th>ID</th><th>Nombres</th><th>Escolaridad</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                    @for (doc of docentes; track doc.id) {
+                        <tr>
+                            <td>{{doc.id}}</td>
+                            <td>{{doc.nombres}} {{doc.apellidos}}</td>
+                            <td>{{doc.gradoEscolaridad}}</td>
+                            <td>
+                                <button class="btn btn-outline-primary btn-sm me-2" (click)="editar(doc)">Editar</button>
+                                <button class="btn btn-outline-danger btn-sm" (click)="eliminar(doc.id!)">Eliminar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

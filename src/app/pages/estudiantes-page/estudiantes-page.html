@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-dark">
+                <div class="card-header bg-dark text-white fw-bold">Registro de Estudiante</div>
+                <div class="card-body">
+                    <form [formGroup]="form" (ngSubmit)="guardar()">
+                        <div class="row">
+                            <div class="col-md-6 mb-2"><label>Nombre</label><input type="text" class="form-control" formControlName="nombre"></div>
+                            <div class="col-md-6 mb-2"><label>Apellidos</label><input type="text" class="form-control" formControlName="apellidos"></div>
+                            <div class="col-md-6 mb-2"><label>Email</label><input type="email" class="form-control" formControlName="email"></div>
+                            <div class="col-md-6 mb-3"><label>Celular</label><input type="text" class="form-control" formControlName="celular"></div>
+                        </div>
+                        <button class="btn btn-dark" [disabled]="form.invalid">Guardar Estudiante</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-hover shadow-sm bg-white">
+                <thead class="table-dark">
+                    <tr><th>Nombres</th><th>Email</th><th>Celular</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                    @for (item of lista; track item.id) {
+                        <tr>
+                            <td>{{item.nombre}} {{item.apellidos}}</td>
+                            <td>{{item.email}}</td>
+                            <td>{{item.celular}}</td>
+                            <td>
+                                <button class="btn btn-outline-primary btn-sm me-2" (click)="editar(item)">Editar</button>
+                                <button class="btn btn-outline-danger btn-sm" (click)="eliminar(item.id!)">Borrar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
